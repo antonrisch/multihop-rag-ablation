@@ -6,7 +6,7 @@ Corpus: 609 documents, 2,556 queries. Best pipeline **BGE-base + Qwen2-7B** at o
 
 ## Report
 
-Write-up source: [`report/report.tex`](report/report.tex) (XeLaTeX, STIX Two). Figures: `report/figures/`. Built PDF: [`report.pdf`](report.pdf).
+Write-up source: [`report/report.tex`](report/report.tex) (XeLaTeX, STIX Two). Figures: `report/figures/`. Built PDF: [`report/report.pdf`](report/report.pdf).
 
 ```sh
 cd report && xelatex report.tex && xelatex report.tex
