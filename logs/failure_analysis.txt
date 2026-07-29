@@ -1,0 +1,278 @@
+failure analysis: query-level comparison
+
+queries where ranker b outperforms ranker a:
+example 1:
+  query: Between the Sporting News report on Inter Miami's season ticket prices following Lionel Messi's arri...
+  gold answer: Yes
+  ranker a avg correct: 0.50
+  ranker b avg correct: 1.00
+  ragA1 output: No. The information provided in the articles does not suggest any change in Inte
+  ragB1 output: Yes. The Sporting News report on Inter Miami's season ticket prices following Li
+
+example 2:
+  query: Which company, covered by both The Verge and Engadget, is known for its privacy stance in a legal co...
+  gold answer: Apple
+  ranker a avg correct: 0.00
+  ranker b avg correct: 1.00
+  ragA1 output: Rainforest
+  ragB1 output: Apple
+
+example 3:
+  query: Which AI tool, reported by both Engadget and TechCrunch, achieved a milestone of 100 million users p...
+  gold answer: ChatGPT
+  ranker a avg correct: 0.00
+  ranker b avg correct: 1.00
+  ragA1 output: OpenAI
+  ragB1 output: OpenAI, the company behind ChatGPT, has reached a milestone of 100 million users
+
+example 4:
+  query: Does the Engadget article claim that ChatGPT has reached its first anniversary and experienced signi...
+  gold answer: Yes
+  ranker a avg correct: 0.25
+  ranker b avg correct: 1.00
+  ragA1 output: No, the information provided does not support the answer 'Insufficient Informati
+  ragB1 output: The answer is yes. According to the provided sources, ChatGPT has reached its fi
+
+example 5:
+  query: Considering the information from an article by The Times of India and another by The Hindustan Times...
+  gold answer: Insufficient information.
+  ranker a avg correct: 0.25
+  ranker b avg correct: 1.00
+  ragA1 output: The character based on Dundalli is Suhana
+  ragB1 output: Based on the information provided in the articles, the character portrayed by Si
+
+example 6:
+  query: Who is the Silicon Valley prodigy recognized since his early twenties, who has recently been accused...
+  gold answer: Sam Altman
+  ranker a avg correct: 0.25
+  ranker b avg correct: 1.00
+  ragA1 output: The Silicon Valley prodigy is Maxime Germain, the founder of mental health start
+  ragB1 output: Sam Altman
+
+example 7:
+  query: Who is the individual under 30, once considered the richest in that age group according to TechCrunc...
+  gold answer: Sam Bankman-Fried
+  ranker a avg correct: 0.25
+  ranker b avg correct: 1.00
+  ragA1 output: The individual is Alexandra (Alex) Bankman-Fried, the founder of FTX
+  ragB1 output: Sam Altman
+
+example 8:
+  query: Who is the Silicon Valley figure associated with artificial intelligence who was reportedly removed ...
+  gold answer: Sam Altman
+  ranker a avg correct: 0.00
+  ranker b avg correct: 1.00
+  ragA1 output: Steeve Morin
+  ragB1 output: Sam Altman, the CEO of OpenAI, has been removed from his position by the company
+
+example 9:
+  query: Which country, often featured in headlines from sources like 'Fortune', 'Globes English | Israel Bus...
+  gold answer: Israel
+  ranker a avg correct: 0.50
+  ranker b avg correct: 1.00
+  ragA1 output: Israel
+  ragB1 output: Israel
+
+example 10:
+  query: Who is the individual facing legal scrutiny, as reported by Fortune, CNBC, and TechCrunch, for actio...
+  gold answer: Sam Bankman-Fried
+  ranker a avg correct: 0.00
+  ranker b avg correct: 1.00
+  ragA1 output: Robert Menendez
+  ragB1 output: Sam Bankman-Fried
+
+
+queries where ranker a outperforms ranker b:
+
+queries with largest llm disagreement:
+example 1:
+  query: Do both TechCrunch articles suggest that social media companies, excluding Twitter (not called X), a...
+  gold answer: no
+  ranker a predictions:
+    llm1: No, the information provided in the context does not suggest
+    llm2: Twitter (not called X)
+    llm3: Yes
+    llm4: Yes
+  ranker b predictions:
+    llm1: No, the Texas and Florida laws are not identical
+    llm2: No
+    llm3: Yes
+    llm4: Yes
+
+example 2:
+  query: Does the article from 'The Independent - Life and Style' claim that 'Taylor Swift' is open about her...
+  gold answer: Yes
+  ranker a predictions:
+    llm1: Taylor Swift
+    llm2: Travis Kelce
+    llm3: Insufficient Information
+    llm4: Taylor Swift
+  ranker b predictions:
+    llm1: Taylor Swift is open about her relationship with Travis Kelc
+    llm2: Travis Kelce
+    llm3: Open (The Independent - Life and Style article)
+    llm4: The article from 'The Independent - Life and Style' claims t
+
+example 3:
+  query: Between the Sporting News report on the Minnesota Vikings' offensive performance published on Novemb...
+  gold answer: no
+  ranker a predictions:
+    llm1: No information. The context does not provide any information
+    llm2: No
+    llm3: Insufficient Information
+    llm4: Insufficient Information
+  ranker b predictions:
+    llm1: No, the information provided does not suggest that there was
+    llm2: No
+    llm3: Insufficient Information
+    llm4: Insufficient Information
+
+example 4:
+  query: Did CBSSports.com change its reporting on the performance of Jessica Andrade by November 11, 2023, s...
+  gold answer: no
+  ranker a predictions:
+    llm1: Based on the provided context, the answer to the question is
+    llm2: Andrade
+    llm3: Yes
+    llm4: Insufficient Information
+  ranker b predictions:
+    llm1: Did CBSSports.com change its reporting on the performance of
+    llm2: Did CBSSports.com change its reporting on the performance of
+    llm3: Insufficient Information
+    llm4: Insufficient Information
+
+example 5:
+  query: Which AI tool, reported by both Engadget and TechCrunch, achieved a milestone of 100 million users p...
+  gold answer: ChatGPT
+  ranker a predictions:
+    llm1: OpenAI
+    llm2: OpenAI
+    llm3: Codex (by Mistral AI)
+    llm4: Insufficient Information
+  ranker b predictions:
+    llm1: OpenAI, the company behind ChatGPT, has reached a milestone 
+    llm2: ChatGPT
+    llm3: The AI tool reported by both Engadget and TechCrunch that ac
+    llm4: ChatGPT
+
+example 6:
+  query: Does the TechCrunch article suggest that Caroline Ellison acted under the instruction of Sam Bankman...
+  gold answer: Yes
+  ranker a predictions:
+    llm1: Based on the provided context, it can be inferred that Carol
+    llm2: Caroline Ellison
+    llm3: Caroline Ellison
+    llm4: Insufficient Information
+  ranker b predictions:
+    llm1: Based on the provided context, the answer to the question is
+    llm2: Sam Bankman-Fried
+    llm3: Yes, the context suggests that Sam Bankman-Fried is alleged 
+    llm4: Insufficient Information
+
+example 7:
+  query: Does the 'Business Line' article claim that 'Leqembi (lecanemab)' is the only approved drug for Alzh...
+  gold answer: Yes
+  ranker a predictions:
+    llm1: Lecanemab is the only approved drug for Alzheimer's disease 
+    llm2: Leqembi (lecanemab)
+    llm3: Insufficient Information. Neither article discusses other ap
+    llm4: Insufficient Information
+  ranker b predictions:
+    llm1: Based on the provided information, the answer is "Lecanemab"
+    llm2: Leqembi (lecanemab)
+    llm3: No, the 'Business Line' article does not claim that 'Leqembi
+    llm4: Insufficient Information
+
+example 8:
+  query: Does the article from Fortune suggest that Sam Bankman-Fried's persuasive abilities were a factor in...
+  gold answer: Yes
+  ranker a predictions:
+    llm1: Based on the provided context, the answer to the question is
+    llm2: Adam Yedidia
+    llm3: Insufficient Information
+    llm4: Insufficient Information
+  ranker b predictions:
+    llm1: Based on the provided context, the answer to the question is
+    llm2: Persuasive
+    llm3: Insufficient Information
+    llm4: Insufficient Information
+
+example 9:
+  query: Considering the information from an ESPN article and a Times of India report on Sabbineni Meghana, w...
+  gold answer: Insufficient information.
+  ranker a predictions:
+    llm1: India's debut international match against England was in 193
+    llm2: Insufficient Information
+    llm3: Insufficient Information. The provided context does not cont
+    llm4: Insufficient Information
+  ranker b predictions:
+    llm1: India's debut international match in the 1996 World Cup was 
+    llm2: Sabbineni Meghana
+    llm3: Insufficient Information. The provided context does not ment
+    llm4: Insufficient Information
+
+example 10:
+  query: What is the name of the company that was discussed on TechCrunch for removing AI-created songs and i...
+  gold answer: Spotify
+  ranker a predictions:
+    llm1: The company mentioned in the passage is TuSimple
+    llm2: Spotify
+    llm3: Insufficient Information. The provided context does not ment
+    llm4: Insufficient Information
+  ranker b predictions:
+    llm1: Spotify
+    llm2: Insufficient Information
+    llm3: Insufficient Information. The provided context does not ment
+    llm4: Insufficient Information
+
+
+insufficient information handling:
+total queries with insufficient information: 301
+
+insufficient information accuracy by system:
+  ragA1: 2/301 = 0.007
+  ragA2: 126/301 = 0.419
+  ragA3: 171/301 = 0.568
+  ragA4: 233/301 = 0.774
+  ragB1: 2/301 = 0.007
+  ragB2: 116/301 = 0.385
+  ragB3: 171/301 = 0.568
+  ragB4: 227/301 = 0.754
+
+example queries:
+
+example 1:
+  query: Considering the updates to Google Maps as reported by The Verge and the new features introduced as p...
+  gold: Insufficient information.
+  ragA1: The answer to the question is "Neighborhoods".
+
+The context suggests that the le
+  ragB1: The letter "M" represents both the beginning of the feature allowing users to ex
+
+example 2:
+  query: Considering the information from an article by The New York Times and another by The Guardian on Sur...
+  gold: Insufficient information.
+  ragA1: Surin Kim's alma mater, 10 Minute School, is known for providing personalized le
+  ragB1: Surin Kim's alma mater, Southern Connecticut State University
+
+example 3:
+  query: Considering the information from an ESPN article detailing the Chicago Bears' draft picks and a Chic...
+  gold: Insufficient information.
+  ragA1: Frank Reich
+  ragB1: Based on the provided information, the answer is:
+
+D.J. Humphries
+
+example 4:
+  query: Considering the information from an ESPN article and a BBC Sport report on Dané Van Niekerk, which i...
+  gold: Insufficient information.
+  ragA1: Alex Greenwood
+  ragB1: Bairstow's injury
+
+example 5:
+  query: Considering the information from an article by The Times of India and another by The Hindustan Times...
+  gold: Insufficient information.
+  ragA1: Based on the provided information, the character from a film discussed in both a
+  ragB1: Based on the information provided in the articles, the character from a film dis
+
+failure analysis done

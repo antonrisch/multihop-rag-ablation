@@ -1,0 +1,32 @@
+# PyTorch (CUDA support will be auto-detected)
+torch
+torchvision
+torchaudio
+
+# Core libraries
+rich==13.7.1
+scikit-learn
+transformers
+tqdm
+llama-index==0.9.40
+
+# Additional dependencies
+protobuf
+FlagEmbedding
+peft
+bs4
+datasets
+more-itertools
+tokenizers
+sentence-transformers
+safetensors
+pandas
+psutil
+pyarrow
+huggingface_hub
+accelerate
+bitsandbytes
+einops
+scipy
+numpy
+

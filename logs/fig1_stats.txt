@@ -1,0 +1,12 @@
+Ranker A (llm-embedder): hits@10=0.6999, hits@4=0.6154, map@10=0.2459, mrr@10=0.5644
+Ranker B (bge-base): hits@10=0.7688, hits@4=0.7128, map@10=0.2864, mrr@10=0.6561
+Ranker C (MiniLM): hits@10=0.6690, hits@4=0.5700, map@10=0.2364, mrr@10=0.5141
+Ranker D (gte-base): hits@10=0.6495, hits@4=0.5567, map@10=0.2290, mrr@10=0.5044
+
+figure saved to: report/figures/figure1_retrieval_comparison.png
+
+=== summary statistics ===
+best model: Ranker B (bge-base)
+worst model: Ranker D (gte-base)
+mean hits@10: 0.6968
+std hits@10: 0.0453
